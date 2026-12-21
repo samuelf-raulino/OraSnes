@@ -725,3 +725,50 @@ footer {
         transition: none !important;
     }
 }
+.add-game {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid #a8d9ed;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 30px 0;
+    box-shadow: 0 4px 12px rgba(0, 80, 130, 0.12);
+}
+
+.add-game h2 {
+    margin-bottom: 20px;
+    color: #23658d;
+}
+
+.add-game form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.add-game label {
+    font-weight: bold;
+    color: #315d7a;
+}
+
+.add-game input,
+.add-game textarea {
+    padding: 12px;
+    border: 1px solid #a8cfe0;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+}
+
+.add-game textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.add-game button {
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(#68c9ee, #2388c2);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}

@@ -1,3 +1,29 @@
+
+<?php
+
+require_once __DIR__ . '/../config/database.php';
+
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+if (!$id) {
+    exit('Jogo não encontrado.');
+}
+
+$stmt = $pdo->prepare("SELECT * FROM jogos WHERE id = ?");
+$stmt->execute([$id]);
+
+$jogo = $stmt->fetch();
+
+if (!$jogo) {
+    exit('Jogo não encontrado.');
+}
+
+$nome = $jogo['nome'];
+$descricao = $jogo['descricao'];
+$romUrl = '../games/' . basename($jogo['slug'] ?? '');
+
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -5,7 +31,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>OraSnes - Donkey Kong Country 2</title>
+    <title>OraSnes - <?php echo htmlspecialchars($nome); ?></title>
 
     <link rel="stylesheet" href="../style.css">
 </head>
@@ -15,34 +41,37 @@
     <div class="site-container">
 
         <header>
+
             <div class="logo">
                 <h1>Ora<span>Snes</span></h1>
-                <p>SUPER NINTENDO ENTERTAINMENT SYSTEM</p>
+                <p>Super Nintendo Entertainment System</p>
             </div>
 
             <nav>
-                <a href="../index.html">INÍCIO</a>
-                <a href="../index.html#games">JOGOS</a>
+                <a href="../index.php">INÍCIO</a>
+                <a href="../index.php#games">JOGOS</a>
                 <a href="#">SOBRE</a>
                 <a href="#">CONTATO</a>
             </nav>
+
         </header>
 
         <main>
 
             <section class="welcome">
+
                 <div>
-                    <h2>Donkey Kong Country 2</h2>
+                    <h2><?php echo htmlspecialchars($nome); ?></h2>
 
                     <p>
-                        Acompanhe Diddy e Dixie Kong em uma aventura
-                        repleta de desafios para resgatar Donkey Kong!
+                        <?php echo htmlspecialchars($descricao); ?>
                     </p>
 
-                    <a href="../index.html" class="main-button">
+                    <a href="../index.php" class="main-button">
                         VOLTAR À BIBLIOTECA
                     </a>
                 </div>
+
             </section>
 
             <section class="emulator-section">
@@ -55,7 +84,10 @@
                 <div class="emulator-panel">
 
                     <div class="emulator-header">
-                        <span>DONKEY KONG COUNTRY 2 - SNES</span>
+                        <span>
+                            <?php echo htmlspecialchars(strtoupper($nome)); ?> - SNES
+                        </span>
+
                         <span>ORA SNES PLAYER</span>
                     </div>
 
@@ -80,12 +112,10 @@
 
                 <div class="description-content">
 
-                    <h3>Donkey Kong Country 2</h3>
+                    <h3><?php echo htmlspecialchars($nome); ?></h3>
 
                     <p>
-                        Aventure-se por uma jornada repleta de desafios,
-                        cavernas e perigos para recuperar Donkey Kong
-                        das garras do maligno King K. Rool.
+                        <?php echo htmlspecialchars($descricao); ?>
                     </p>
 
                 </div>
@@ -104,7 +134,7 @@
     <script>
         EJS_player = "#game";
         EJS_core = "snes";
-        EJS_gameUrl = "./dkc2.smc";
+        EJS_gameUrl = <?php echo json_encode($romUrl); ?>;
         EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
     </script>
 
